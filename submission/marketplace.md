@@ -9,6 +9,7 @@ Once the app is listed, it can no longer be shared through the developer console
 | What | Status |
 |---|---|
 | Sharing on in the developer console (Distribution) | do this first |
+| User guide (Documentation URL) | https://gist.github.com/Philshirt18/a08c69b60f8ed3b5947fff6147bd87ee |
 | Privacy policy at a public URL | https://gist.github.com/Philshirt18/5b1b6155ba0489175eae9c460e207534 |
 | Logo 144x144 | `submission/assets/logo-144.png` |
 | Banner 1120x548 | `submission/assets/banner-1120x548.png` |
@@ -30,8 +31,8 @@ Once the app is listed, it can no longer be shared through the developer console
 **App name** (60 max; must not contain "app", "plugin", "Atlassian"):
 Empty Chair
 
-**Tagline** (130 max):
-See which teams a decision affects, and which of them are not part of it yet.
+**Tagline** (130 max, no punctuation at the end):
+See which teams a decision affects, and which of them are not part of it yet
 
 **Summary** (250 max):
 Empty Chair checks Confluence decisions against the work they affect in Jira, Jira Service Management, and Confluence. It shows which teams are taking part, which only read, and which haven't joined, and drafts invitations.
