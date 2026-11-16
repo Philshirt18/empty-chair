@@ -13,6 +13,7 @@ import {
 import { cleanInvite } from './clean';
 import { pageViewers, userTeams, type GraphResult } from './graph';
 import { ask, askJson } from './llm';
+import { LIMIT_MESSAGE, takeBudget } from './budget';
 
 const CACHE_TTL_SECONDS = 60 * 60 * 6;
 /** The last result per page (used by the byline title and list-open-decisions) is kept for 30 days, then deleted. */
@@ -46,6 +47,13 @@ export async function analyzePage(
   if (!opts.force) {
     const cached = (await kvs.get(cacheKey)) as Analysis | undefined;
     if (cached) return cached;
+  }
+
+  // A fresh analysis uses Forge LLM tokens. When today's budget is used up, the last result is shown instead.
+  if (!(await takeBudget())) {
+    const last = await latestAnalysis(pageId);
+    if (last) return { ...last, limited: true };
+    throw new Error(LIMIT_MESSAGE);
   }
 
   const extraction = await extract(page.title, page.text, page.labels);
@@ -279,6 +287,8 @@ If none of a team's titles is about anything the decision changes (they only sha
 Return {"reasons": {"<seat id>": "<sentence>"}, "unrelated": ["<seat id>"]}.`,
       `Decision: ${pageTitle}\nWhat it changes: ${subjects.join(', ')}\n\n` +
         seats.map((s) => `Seat ${s.id} (${s.team}):\n${describeEvidence(s)}`).join('\n\n'),
+      1200,
+      'small',
     );
     const unrelated = new Set(result.unrelated ?? []);
     const kept = seats.filter((s) => !unrelated.has(s.id) || s.status === 'present');
@@ -295,6 +305,7 @@ export async function draftInvites(pageId: string, seatIds: string[]): Promise<I
   const analysis = await latestAnalysis(pageId);
   if (!analysis) throw new Error('Run the analysis first.');
   const seats = analysis.seats.filter((s) => seatIds.includes(s.id));
+  if (seats.length && !(await takeBudget())) throw new Error(LIMIT_MESSAGE);
 
   return Promise.all(
     seats.map(async (seat) => {
@@ -312,6 +323,7 @@ Contacts: ${seat.contacts.map((c) => c.name).join(', ') || 'none'}
 Their related work:
 ${describeEvidence(seat, kind === 'nudge' ? 2 : 5)}`,
         300,
+        'small',
       );
       return { seatId: seat.id, team: seat.team, kind, recipients: seat.contacts, message: cleanInvite(message) };
     }),

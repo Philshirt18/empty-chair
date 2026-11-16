@@ -44,6 +44,8 @@ export interface Analysis {
   analyzedAt: string;
   /** Where engagement data came from. "graph" means the Teamwork Graph answered. */
   signals?: { reading: 'graph' | 'unavailable'; teams: 'graph' | 'projects' };
+  /** True when today's AI budget for the site is used up and this is the last stored result. */
+  limited?: boolean;
 }
 
 export interface InviteDraft {

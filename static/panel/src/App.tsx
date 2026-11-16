@@ -195,6 +195,13 @@ export default function App() {
         </p>
       )}
 
+      {!sample && data.limited && (
+        <p className="sample-note" role="note">
+          <strong>Daily limit reached.</strong> This site has used today's fresh checks, so this is the last stored
+          result. A new check is possible tomorrow.
+        </p>
+      )}
+
       <section className="hero">
         <div className="hero__table">
           <RoundTable seats={shown.seats} activeId={hovered} onHover={setHovered} onSelect={focusSeat} />
