@@ -12,13 +12,33 @@ async function model(tier: Tier): Promise<string> {
   if (!cachedModels) {
     const { models } = await list();
     const active = models.filter((m) => m.status === 'active').map((m) => m.model);
-    const large = active.find((m) => m.includes('sonnet')) ?? active[0];
+    const large = newest(active, 'sonnet') ?? active[0];
     if (!large) throw new Error('No Forge LLM model is available.');
-    const small = active.find((m) => m.includes('haiku')) ?? large;
+    const small = newest(active, 'haiku') ?? large;
     cachedModels = { large, small };
     console.log(`[llm] models available: ${active.join(', ')}; using large=${large} small=${small}`);
   }
   return cachedModels[tier];
+}
+
+/** The newest model of a family, e.g. "claude-sonnet-5-5" over "claude-sonnet-4-6". Date suffixes are ignored. */
+function newest(models: string[], family: string): string | undefined {
+  const version = (m: string) =>
+    (m.split(family)[1] ?? '')
+      .split('-')
+      .filter((p) => /^\d{1,3}$/.test(p))
+      .map(Number);
+  return models
+    .filter((m) => m.includes(family))
+    .sort((a, b) => {
+      const va = version(a);
+      const vb = version(b);
+      for (let i = 0; i < Math.max(va.length, vb.length); i++) {
+        const d = (vb[i] ?? 0) - (va[i] ?? 0);
+        if (d) return d;
+      }
+      return 0;
+    })[0];
 }
 
 /** Sends one system and one user message and returns the text of the first choice. */

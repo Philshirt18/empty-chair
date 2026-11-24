@@ -287,8 +287,9 @@ If none of a team's titles is about anything the decision changes (they only sha
 Return {"reasons": {"<seat id>": "<sentence>"}, "unrelated": ["<seat id>"]}.`,
       `Decision: ${pageTitle}\nWhat it changes: ${subjects.join(', ')}\n\n` +
         seats.map((s) => `Seat ${s.id} (${s.team}):\n${describeEvidence(s)}`).join('\n\n'),
+      // Large model on purpose: this call also decides which teams are unrelated, and the small model dropped real ones.
       1200,
-      'small',
+      'large',
     );
     const unrelated = new Set(result.unrelated ?? []);
     const kept = seats.filter((s) => !unrelated.has(s.id) || s.status === 'present');
