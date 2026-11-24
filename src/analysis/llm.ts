@@ -52,9 +52,15 @@ export async function ask(system: string, user: string, maxTokens = 1200, tier: 
       { role: 'user', content: [{ type: 'text', text: user }] },
     ],
   });
-  const content = response.choices[0]?.message.content;
-  if (typeof content === 'string') return content;
-  return (content ?? []).map((part) => part.text).join('');
+  const choice = response.choices[0];
+  const content = choice?.message.content;
+  const text = (typeof content === 'string' ? content : (content ?? []).map((part) => part.text ?? '').join('')).trim();
+  if (!text) {
+    console.warn(`[llm] empty reply tier=${tier} finish=${choice?.finish_reason} usage=${JSON.stringify(response.usage)}`);
+    // A small model can spend a tight budget before writing any text. Try once more with the large model and more room.
+    if (tier === 'small' || maxTokens < 1200) return ask(system, user, Math.max(maxTokens * 3, 1200), 'large');
+  }
+  return text;
 }
 
 /** Like ask, but parses the first JSON object in the reply. */

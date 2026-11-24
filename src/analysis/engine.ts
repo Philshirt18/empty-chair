@@ -326,12 +326,21 @@ Team: ${seat.team}
 Contacts: ${seat.contacts.map((c) => c.name).join(', ') || 'none'}
 Their related work:
 ${describeEvidence(seat, kind === 'nudge' ? 2 : 5)}`,
-        300,
+        600,
         'small',
       );
-      return { seatId: seat.id, team: seat.team, kind, recipients: seat.contacts, message: cleanInvite(message) };
+      return { seatId: seat.id, team: seat.team, kind, recipients: seat.contacts, message: cleanInvite(message) || fallbackInvite(seat, kind, analysis.pageTitle) };
     }),
   );
+}
+
+/** Used only when the model returns nothing, so the user never gets an empty draft. */
+function fallbackInvite(seat: Seat, kind: InviteDraft['kind'], pageTitle: string): string {
+  const names = seat.contacts.map((c) => c.name.split(' ')[0]).join(', ') || seat.team;
+  const work = seat.evidence.map((e) => `${e.count} ${e.label}`).join(' and ');
+  return kind === 'nudge'
+    ? `${names}, you've seen the proposal "${pageTitle}", and it connects to ${work || 'your work'}. Is there anything it should account for before it is final?`
+    : `${names}, "${pageTitle}" is a proposed decision that connects to ${work || "your team's work"}. Could you comment on this page with anything it should take into account?`;
 }
 
 const INVITE_PROMPT = `You write a short invitation (max 55 words, 2 or 3 sentences, one paragraph) asking a team that has not seen a proposed decision to give input.
