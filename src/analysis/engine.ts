@@ -70,6 +70,8 @@ export async function analyzePage(
     opts.cloudId ? pageViewers(opts.cloudId, pageId) : Promise.resolve(noGraph),
   ]);
   if (!viewers.ok) console.log(`[graph] page viewers unavailable: ${viewers.reason}`);
+  const perSpace = pages.reduce<Record<string, number>>((acc, p) => ({ ...acc, [p.spaceName]: (acc[p.spaceName] ?? 0) + 1 }), {});
+  console.log(`[search] terms=${JSON.stringify(terms)} issues=${issues.length} pages=${JSON.stringify(perSpace)}`);
 
   // Pages in the decision's own space (or a space of the same name) belong to the deciding team, not another one.
   const otherPages = page.spaceName ? pages.filter((p) => p.spaceName !== page.spaceName) : pages;
@@ -77,7 +79,7 @@ export async function analyzePage(
   const allSeats = await Promise.all(
     [...groups.values()].map((g) => toSeat(g, pageId, page.authorId, participants, viewers)),
   );
-  const seats = await writeReasons(page.title, extraction.subjects.map((s) => s.label), allSeats);
+  const seats = await writeReasons(page.title, extraction.subjects.map((s) => s.label), allSeats, terms);
 
   const analysis: Analysis = {
     pageId,
@@ -275,7 +277,7 @@ async function toSeat(
  * Writes one reason per seat and drops seats whose work clearly has nothing to do with what the decision changes.
  * Text search can match a stray word, so this is the second filter. Teams that are already taking part stay.
  */
-async function writeReasons(pageTitle: string, subjects: string[], seats: Seat[]): Promise<Seat[]> {
+async function writeReasons(pageTitle: string, subjects: string[], seats: Seat[], terms: string[]): Promise<Seat[]> {
   const fallback = (s: Seat) =>
     s.evidence.map((e) => `${e.count} ${e.label}`).join(', ') + ' relate to this decision.';
   try {
@@ -283,9 +285,10 @@ async function writeReasons(pageTitle: string, subjects: string[], seats: Seat[]
       `You explain in one short sentence (max 22 words) how a team's existing work connects to a decision.
 Say what the work is about, using the titles given. Use the exact total count. The titles are examples, not the full list.
 Do not list issue keys or key ranges. Do not start with the team name. Do not claim consequences that the titles do not state. No names of individuals.
-If none of a team's titles is about anything the decision changes (they only share a common word), put its seat id in "unrelated" instead of writing a reason. When in doubt, keep the team.
+Every item was found because its full text contains one of the search phrases, even when its title does not repeat them. A runbook or checklist whose title names a process can still depend on what the decision changes.
+Put a seat id in "unrelated" only when its titles clearly show the phrase is used in a different sense (for example another product with a similar name, or a generic word). Never mark a team unrelated just because its titles do not mention the subject. When in doubt, keep the team.
 Return {"reasons": {"<seat id>": "<sentence>"}, "unrelated": ["<seat id>"]}.`,
-      `Decision: ${pageTitle}\nWhat it changes: ${subjects.join(', ')}\n\n` +
+      `Decision: ${pageTitle}\nWhat it changes: ${subjects.join(', ')}\nSearch phrases: ${terms.join('; ')}\n\n` +
         seats.map((s) => `Seat ${s.id} (${s.team}):\n${describeEvidence(s)}`).join('\n\n'),
       // Large model on purpose: this call also decides which teams are unrelated, and the small model dropped real ones.
       1200,
