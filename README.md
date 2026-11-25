@@ -18,13 +18,14 @@ The decision's own author filing tickets for other teams does not seat those tea
 | Feature | Use |
 |---|---|
 | `confluence:contentBylineItem` (Custom UI, modal) | The panel, and a live byline title such as "3 empty chairs" |
-| Forge LLMs (`llm` module) | Subject extraction and reasons (larger model); invitations and nudges (smaller model) |
+| Forge LLMs (`llm` module, Anthropic Claude) | Subject extraction and reasons (Claude Sonnet); invitations and nudges (Claude Haiku) |
 | Teamwork Graph API (persisted Cypher queries) | Who viewed the page; which Atlassian teams people belong to |
 | Jira and Jira Service Management REST APIs | Open issues and customer requests that depend on the decision |
 | Confluence REST APIs | Page content, comments, versions, watchers, related pages, posting the comment |
 | `rovo:agent` and `action` modules | "Who is missing from this decision?", "Draft an invite for this team", and "Which open decisions have empty chairs?" |
 | `rovo:mcp` module | The same three tools for external MCP clients such as Claude |
 | Forge KVS | Caching analyses per page version, the list of checked decisions, and a daily limit of fresh checks per site |
+| Atlassian Marketplace | Listed as a free Forge app (submitted for review) |
 
 All reads run as the current user, so Empty Chair only shows what that user can already see. The app runs entirely on Atlassian: no external services. See the [privacy policy](https://gist.github.com/Philshirt18/5b1b6155ba0489175eae9c460e207534) for what is stored and for how long.
 
