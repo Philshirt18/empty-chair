@@ -13,7 +13,7 @@ Before recording:
 
 Screen: the RFC page, scrolled slowly.
 
-> Platform wants to retire Payments API v1 on March 31. The RFC is written, two engineers have commented, it looks ready.
+> Platform wants to retire Payments API v1 on March 31. The RFC is written, the platform team has discussed it, it looks ready.
 > But Finance Ops exports every invoice through that API. They aren't on this page. They'll find out on March 30.
 > Every decision has people it affects who were never in the room. Empty Chair shows you who.
 
