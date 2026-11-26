@@ -16,7 +16,7 @@
     "@forge/resolver": "^2.0.2"
   },
   "devDependencies": {
-    "@forge/cli": "14.2.0",
+    "@forge/cli": "^16.0.0",
     "typescript": "^5.6.3"
   }
 }

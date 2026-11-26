@@ -126,6 +126,13 @@ permissions:
       - unsafe-inline
 
 app:
+  rovo:
+    tag: emptychr
+    description: Find teams a Confluence decision affects but who are not at the table, and invite them
+    keywords:
+      - stakeholders
+      - decisions
+      - invitations
   runtime:
     name: nodejs22.x
   id: ari:cloud:ecosystem::app/ed7cb6b5-539a-4070-b4b3-dbc7dfc3fc76
