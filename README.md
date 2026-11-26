@@ -2,6 +2,8 @@
 
 **See who is affected by a decision, but not at the table.**
 
+**Demo video:** https://youtu.be/cENcq7tqyuc
+
 Empty Chair is a Forge app for Confluence. Open any proposal, RFC, or decision page and it shows a round table: teams that are part of the conversation sit at it, teams that read the page but stayed quiet are listening, and teams whose work depends on the decision but who have not joined yet are empty chairs. One click drafts a specific invitation for each missing team and a gentle nudge for each quiet one, and posts them as a page comment that mentions the right people.
 
 ## How it works
