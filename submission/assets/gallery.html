@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Empty Chair gallery</title>
+<style>
+  @font-face { font-family: 'Instrument Serif'; src: url(instrument-serif-latin-400-normal.woff2) format('woff2'); font-style: normal; }
+  @font-face { font-family: 'Instrument Serif'; src: url(instrument-serif-latin-400-italic.woff2) format('woff2'); font-style: italic; }
+  @font-face { font-family: 'Inter'; src: url(inter-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1800px; height: 1200px; overflow: hidden; background: #fbf9f4; }
+  body { font-family: 'Inter', sans-serif; color: #1b1a17; padding: 84px 110px 0; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 22px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #c2410c; }
+  h1 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 76px; line-height: 1.02; letter-spacing: -.015em; margin-top: 14px; }
+  h1 em { color: #c2410c; }
+  p { font-size: 28px; line-height: 1.4; color: #4b4842; margin-top: 18px; max-width: 1400px; }
+  .shot { margin-top: 48px; flex: 1; border-radius: 22px 22px 0 0; overflow: hidden; background: #f9f8f4;
+          box-shadow: 0 0 0 1px rgba(27,26,23,.10), 0 30px 80px -20px rgba(27,26,23,.25); }
+  .shot img { width: 100%; display: block; }
+  .cover { padding: 0; }
+  .cover img { width: 1800px; height: 1200px; object-fit: cover; object-position: 30% 50%; }
+</style>
+</head>
+<body>
+<script>
+  const items = {
+    cover: null,
+    '1': ['The round table', 'See every team a decision affects, <em>and who is missing.</em>', 'Seated, listening, or an empty chair, found through Jira, Jira Service Management, Confluence and the Teamwork Graph.', 'highlight-1-round-table.png'],
+    '2': ['The evidence', 'Every chair comes <em>with proof.</em>', 'The issues, customer requests and pages that depend on the change, and the person to ask.', 'highlight-2-who-to-ask.png'],
+    '3': ['The invitation', 'Invite the missing teams <em>in one click.</em>', 'Drafted from the evidence, editable, and posted as one page comment only after you confirm.', 'highlight-3-invites.png'],
+  };
+  const n = new URLSearchParams(location.search).get('n') || '1';
+  if (n === 'cover') {
+    document.body.className = 'cover';
+    document.body.innerHTML = '<img src="title-card.png" alt="">';
+  } else {
+    const [eyebrow, title, text, img] = items[n];
+    document.body.innerHTML = `<div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p>${text}</p><div class="shot"><img src="${img}" alt=""></div>`;
+  }
+</script>
+</body>
+</html>
