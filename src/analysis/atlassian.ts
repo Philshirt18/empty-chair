@@ -129,18 +129,23 @@ export async function searchJira(terms: string[]): Promise<JiraHit[]> {
     maxResults: 100,
     fields: ['summary', 'project', 'assignee', 'reporter', ...(team ? [team] : [])],
   };
+  const response = await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(body),
+  });
+  // Sites without Jira (or where the app is only installed in Confluence) answer 403/404.
+  // The check then continues with Confluence alone instead of failing.
+  if (response.status === 403 || response.status === 404) {
+    console.warn(`[jira] search unavailable (${response.status}): ${(await response.text()).slice(0, 200)}`);
+    return [];
+  }
   const res = await json<{
     issues: {
       key: string;
       fields: Record<string, any>;
     }[];
-  }>(
-    await api.asUser().requestJira(route`/rest/api/3/search/jql`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(body),
-    }),
-  );
+  }>(response);
 
   return res.issues.map((issue) => {
     const f = issue.fields;
