@@ -27,7 +27,7 @@ The decision's own author filing tickets for other teams does not seat those tea
 | `rovo:agent` and `action` modules | "Who is missing from this decision?", "Draft an invite for this team", and "Which open decisions have empty chairs?" |
 | `rovo:mcp` module | The same three tools for external MCP clients such as Claude |
 | Forge KVS | Caching analyses per page version, the list of checked decisions, and a daily limit of fresh checks per site |
-| Atlassian Marketplace | Listed as a free Forge app (submitted for review) |
+| Atlassian Marketplace | Published as a free Forge app: https://marketplace.atlassian.com/apps/4136034260 |
 
 All reads run as the current user, so Empty Chair only shows what that user can already see. The app runs entirely on Atlassian: no external services. See the [privacy policy](https://gist.github.com/Philshirt18/5b1b6155ba0489175eae9c460e207534) for what is stored and for how long.
 

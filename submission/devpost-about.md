@@ -54,6 +54,7 @@ One analysis engine powers the panel, the Rovo agent, and the MCP server, so all
 - Evidence behind every chair, and nothing posted without confirmation.
 - One engine behind three surfaces: Confluence, Rovo, and MCP.
 - Honest when data is missing, instead of guessing.
+- Approved on the Atlassian Marketplace during the hackathon, Partner Supported and with the Runs on Atlassian badge.
 
 ## What we learned
 
@@ -65,9 +66,9 @@ The Teamwork Graph changes what an app can know about collaboration. "Who read t
 - A reminder when a decision moves to "decided" while chairs are still empty.
 - A Jira entry point: from an epic, see which open decisions affect it.
 
-## Try it in two minutes
+## Try it in five minutes
 
-1. Install into **Confluence and Jira** on the same site (organization admin needed for the Teamwork Graph scopes). Click **Allow access** the first time you open the panel.
+1. Open the [Marketplace listing](https://marketplace.atlassian.com/apps/4136034260), click **Get it now**, and install into **Confluence and Jira** on the same site (organization admin needed for the Teamwork Graph scopes). Click **Allow access** the first time you open the panel.
 2. On any Confluence page, click **Empty Chair** in the byline → **Try it with a demo company** → **Create demo company**.
 3. Wait a minute for search indexing, click **Open the demo decision**, then **Empty Chair**. You see four teams as empty chairs, with evidence.
 4. Click **Draft invitations**, edit one, and **Review and post**.
@@ -80,4 +81,4 @@ The demo company is Confluence-only, because an app can't create Jira projects. 
 - **Best Agents (Rovo):** a `rovo:agent` with three `action` modules that other agents can invoke as tools: `find-missing-stakeholders`, `draft-stakeholder-invite`, `list-open-decisions`.
 - **Best app with Atlassian MCP:** a `rovo:mcp` module exposes the same three tools; the video shows Claude calling `find-missing-stakeholders` on the demo RFC. Enable it under admin.atlassian.com → Apps → Sites → Connected apps → Empty Chair → "Expose tools to MCP-compatible apps".
 - **Best apps with Teamwork Graph integration:** the graph answers what REST APIs can't: who viewed the decision page (this is what separates "listening" from "empty") and which Atlassian teams people belong to (so chairs carry real team names).
-- **Best Marketplace published app:** submitted to the Atlassian Marketplace as a free app. Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-185945
+- **Best Marketplace published app:** published on the Atlassian Marketplace as a free app, Partner Supported, with the Runs on Atlassian badge: https://marketplace.atlassian.com/apps/4136034260
